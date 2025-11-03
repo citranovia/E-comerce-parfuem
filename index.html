@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.M.C - Toko Parfum Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">✨ J.M.C</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" onclick="showSection('home')">Home</a></li>
+                <li><a href="#menu" class="nav-link" onclick="showSection('menu')">Menu</a></li>
+                <li><a href="#about" class="nav-link" onclick="showSection('about')">Tentang Kami</a></li>
+                <li><a href="#contact" class="nav-link" onclick="showSection('contact')">Kontak</a></li>
+            </ul>
+            <div class="cart-icon" onclick="openCart()">
+                🛒 <span id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>Selamat Datang di J.M.C Parfum</h1>
+            <p>Koleksi Parfum Premium Pilihan untuk Anda</p>
+            <button class="btn-primary" onclick="showSection('menu')">Lihat Koleksi</button>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title">Koleksi Parfum Kami</h2>
+            
+            <!-- Admin Button -->
+            <div class="admin-section">
+                <button class="btn-admin" onclick="toggleAdminPanel()">➕ Tambah Produk Baru</button>
+            </div>
+
+            <!-- Add Product Form -->
+            <div id="adminPanel" class="admin-panel">
+                <h3>Tambah Produk Baru</h3>
+                <form id="addProductForm" onsubmit="addNewProduct(event)">
+                    <input type="text" id="productName" placeholder="Nama Produk" required>
+                    <input type="number" id="productPrice" placeholder="Harga" required>
+                    <input type="text" id="productDesc" placeholder="Deskripsi" required>
+                    <input type="url" id="productImage" placeholder="URL Gambar (contoh: https://example.com/gambar.jpg)" required>
+                    <button type="submit" class="btn-submit">Tambah Produk</button>
+                </form>
+            </div>
+
+            <div class="products" id="products"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>J.M.C Parfum</h3>
+                    <p>Kami adalah toko parfum premium yang menyediakan koleksi parfum berkualitas tinggi dari brand ternama dunia. Dengan pengalaman lebih dari 10 tahun, kami berkomitmen memberikan produk original dan pelayanan terbaik untuk pelanggan.</p>
+                    
+                    <h3 style="margin-top: 30px;">Mengapa Memilih Kami?</h3>
+                    <ul class="about-list">
+                        <li>✓ Produk 100% Original</li>
+                        <li>✓ Harga Kompetitif</li>
+                        <li>✓ Pengiriman Cepat & Aman</li>
+                        <li>✓ Garansi Uang Kembali</li>
+                    </ul>
+                </div>
+                
+                <div class="operating-hours">
+                    <h3>⏰ Jam Operasional</h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td>Senin - Jumat</td>
+                            <td>09:00 - 21:00 WIB</td>
+                        </tr>
+                        <tr>
+                            <td>Sabtu</td>
+                            <td>09:00 - 22:00 WIB</td>
+                        </tr>
+                        <tr>
+                            <td>Minggu</td>
+                            <td>10:00 - 20:00 WIB</td>
+                        </tr>
+                        <tr>
+                            <td>Hari Libur Nasional</td>
+                            <td>10:00 - 18:00 WIB</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📍 Alamat</h3>
+                        <p>Jl. Kampung Baru No.06<br>Gading Serpong, 301195</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📞 Telepon</h3>
+                        <p>+62 85234319497<br>+62 85778074702</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p>jmcparfume@gmail.com<br>jmcparfume@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>💬 Media Sosial</h3>
+                        <p>Instagram: @jmcparfum<br>Facebook: J.M.C Parfum Official</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Kirim Pesan</h3>
+                    <form onsubmit="sendMessage(event)">
+                        <input type="text" placeholder="Nama Anda" required>
+                        <input type="email" placeholder="Email Anda" required>
+                        <input type="text" placeholder="Subjek" required>
+                        <textarea placeholder="Pesan Anda" rows="5" required></textarea>
+                        <button type="submit" class="btn-submit">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Keranjang -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keranjang Belanja</h2>
+                <span class="close-btn" onclick="closeCart()">&times;</span>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                Total: <span id="cartTotal">Rp 0</span>
+            </div>
+            
+            <div class="payment-methods">
+                <h3>Pilih Metode Pembayaran:</h3>
+                <div class="payment-option" onclick="selectPayment('transfer')">
+                    <input type="radio" name="payment" value="transfer">
+                    <div>
+                        <strong>Transfer Bank</strong>
+                        <div style="font-size: 0.9em; color: #718096;">BCA, Mandiri, BNI</div>
+                    </div>
+                </div>
+                <div class="payment-option" onclick="selectPayment('ewallet')">
+                    <input type="radio" name="payment" value="ewallet">
+                    <div>
+                        <strong>E-Wallet</strong>
+                        <div style="font-size: 0.9em; color: #718096;">GoPay, OVO, Dana</div>
+                    </div>
+                </div>
+                <div class="payment-option" onclick="selectPayment('cod')">
+                    <input type="radio" name="payment" value="cod">
+                    <div>
+                        <strong>Cash on Delivery (COD)</strong>
+                        <div style="font-size: 0.9em; color: #718096;">Bayar saat barang tiba</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkout()" disabled>
+                Bayar Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Struk -->
+    <div class="modal" id="receiptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Struk Pembayaran</h2>
+                <span class="close-btn" onclick="closeReceipt()">&times;</span>
+            </div>
+            <div class="receipt" id="receipt"></div>
+            <button class="print-btn" onclick="window.print()">🖨️ Cetak Struk</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 J.M.C Parfum. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
